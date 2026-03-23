@@ -1,0 +1,40 @@
+// MacDisk.rc - Windows resource file
+// Defines version info, manifest, and icons
+
+#include <windows.h>
+
+// Application icon
+IDI_MACDISK ICON "MacDisk.ico"
+
+// Version information
+VS_VERSION_INFO VERSIONINFO
+    FILEVERSION 1,0,0,0
+    PRODUCTVERSION 1,0,0,0
+    FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+    FILEFLAGS 0
+    FILEOS VOS_NT_WINDOWS32
+    FILETYPE VFT_APP
+    FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "MacDisk Open Source Project"
+            VALUE "FileDescription", "MacDisk - Mac Disk Support for Windows"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "MacDisk"
+            VALUE "LegalCopyright", "Copyright (C) 2024-2025"
+            VALUE "OriginalFilename", "MacDisk.exe"
+            VALUE "ProductName", "MacDisk"
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+// Application manifest (embedded)
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "MacDisk.manifest"

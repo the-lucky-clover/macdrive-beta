@@ -1,0 +1,276 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- NEON VOLT COLORS -->
+    <Color x:Key="VoltGreen">#C8F738</Color>
+    <Color x:Key="VoltYellow">#E9FF84</Color>
+    <Color x:Key="CyanPulse">#3EEBFF</Color>
+    <Color x:Key="SteelGlow">#86BFFF</Color>
+    <SolidColorBrush x:Key="VoltGreenBrush" Color="{StaticResource VoltGreen}"/>
+    <SolidColorBrush x:Key="VoltYellowBrush" Color="{StaticResource VoltYellow}"/>
+    <SolidColorBrush x:Key="CyanPulseBrush" Color="{StaticResource CyanPulse}"/>
+    <SolidColorBrush x:Key="GlassEdgeBrush" Color="#40FFFFFF"/>
+    <SolidColorBrush x:Key="HullEdgeBrush" Color="#64A6E6FF"/>
+    <SolidColorBrush x:Key="GlassFillBrush" Color="#1AFFFFFF"/>
+    <SolidColorBrush x:Key="GlassFillDeepBrush" Color="#12000000"/>
+
+    <LinearGradientBrush x:Key="WindowShellBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#CC040A14" Offset="0.0"/>
+        <GradientStop Color="#D1091220" Offset="0.58"/>
+        <GradientStop Color="#CC04070E" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HologramLineBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#009CEBFF" Offset="0.0"/>
+        <GradientStop Color="#7F9CEBFF" Offset="0.5"/>
+        <GradientStop Color="#009CEBFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- GLASSMORPHIC BACKGROUND BRUSH -->
+    <LinearGradientBrush x:Key="GlassBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1AFFFFFF" Offset="0"/>
+        <GradientStop Color="#0DFFFFFF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassPanelBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1FCEE7FF" Offset="0.0"/>
+        <GradientStop Color="#111A2E46" Offset="0.36"/>
+        <GradientStop Color="#220A0E17" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- NEON GLOW EFFECT -->
+    <Style x:Key="NeonGlow" TargetType="FrameworkElement">
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="15" Color="{StaticResource VoltGreen}" Opacity="0.6" ShadowDepth="0"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- BENTO BOX GLASS STYLE -->
+    <Style x:Key="GlassBentoBox" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource GlassPanelBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GlassEdgeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="30" Color="#04233F" Opacity="0.62" ShadowDepth="8"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MainHeaderText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Bahnschrift SemiBold"/>
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+    </Style>
+
+    <Style x:Key="PanelTitleText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource CyanPulseBrush}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Bahnschrift"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+
+    <Style x:Key="SubtleInfoText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#A2D5F3"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style x:Key="GlassInputPassword" TargetType="PasswordBox">
+        <Setter Property="Background" Value="#1DFFFFFF"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CyanPulseBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Height" Value="35"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="6,0"/>
+    </Style>
+
+    <Style x:Key="GlassInputText" TargetType="TextBox">
+        <Setter Property="Background" Value="#1DFFFFFF"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CyanPulseBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Height" Value="35"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="6,0"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource VoltYellowBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="GlassInputCombo" TargetType="ComboBox">
+        <Setter Property="Background" Value="#1DFFFFFF"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CyanPulseBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Height" Value="35"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="6,0"/>
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource VoltYellowBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="GlassListView" TargetType="ListView">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style x:Key="GlassListViewItem" TargetType="ListViewItem">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Margin" Value="0,5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <Border x:Name="ItemBorder" Background="#12E5F5FF" CornerRadius="10" Padding="10" BorderBrush="#24B3E6FF" BorderThickness="1">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="ItemBorder" Property="Background" Value="#2A8AE4FF"/>
+                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource CyanPulseBrush}"/>
+                            <Setter TargetName="ItemBorder" Property="BorderThickness" Value="1"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ItemBorder" Property="Background" Value="#1CFFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GlassColumnHeader" TargetType="GridViewColumnHeader">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#85C8E6"/>
+        <Setter Property="FontFamily" Value="Bahnschrift"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+    <!-- TACTILE GLOSSY BUTTON -->
+    <Style x:Key="EliteButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource CyanPulseBrush}"/>
+        <Setter Property="Foreground" Value="#05111E"/>
+        <Setter Property="FontWeight" Value="Black"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontFamily" Value="Bahnschrift SemiBold"/>
+        <Setter Property="Padding" Value="20,10"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" 
+                            CornerRadius="8" BorderThickness="0">
+                        <Grid>
+                            <!-- Glossy Overlay -->
+                            <Border CornerRadius="8" Opacity="0.3">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="White" Offset="0"/>
+                                        <GradientStop Color="Transparent" Offset="0.5"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="#55A0A0A0"/>
+                            <Setter Property="Foreground" Value="#55000000"/>
+                            <Setter Property="Opacity" Value="0.75"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#85F0FF"/>
+                            <Setter Property="Effect">
+                                <Setter.Value>
+                                    <DropShadowEffect BlurRadius="26" Color="#A6E3FF" Opacity="0.92" ShadowDepth="0"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GhostActionButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource CyanPulseBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CyanPulseBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontFamily" Value="Bahnschrift"/>
+        <Setter Property="Padding" Value="15,8"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="ghostBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ghostBorder" Property="Background" Value="#1E94E7FF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="ghostBorder" Property="Background" Value="#2A86D8FF"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.6"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="WindowIconButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="iconBorder" Background="Transparent" CornerRadius="6">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="iconBorder" Property="Background" Value="#22FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="iconBorder" Property="Background" Value="#33FFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,40 @@
+# Build outputs
+bin/
+obj/
+build/
+dist/
+
+# Test and coverage outputs
+TestResults/
+coverage/
+
+# IDE and local tooling
+.vs/
+.vscode/
+*.user
+*.rsuser
+*.suo
+
+# Logs and local diagnostics
+*.log
+
+# Dependency/vendor outputs
+node_modules/
+
+# Local snapshots and merge/conflict artifacts
+.snapshots/
+_conflicts/
+_merge_reports/
+_moved_conflicts/
+
+# Local archives and historical backups
+backup/
+older-versions/
+previous-versions/
+
+# Archives
+*.zip
+
+# OS-generated files
+Thumbs.db
+Desktop.ini

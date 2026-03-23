@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="DiskService.cs" />
+    <Compile Include="IMacFileSystem.cs" />
+    <Compile Include="MacDisk.cs" />
+    <Compile Include="MacDiskCli.cs" />
+    <Compile Include="MacDiskOperations.cs" />
+    <Compile Include="MacDiskService.cs" />
+    <Compile Include="MacFsDriver.cs" />
+    <Compile Include="PerformanceService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DokanNet" Version="2.1.0" />
+  </ItemGroup>
+</Project>

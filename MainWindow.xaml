@@ -1,0 +1,63 @@
+<Window x:Class="MacDisk.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MacDisk - Advanced Mac Disk Manager" Height="500" Width="800"
+        Background="#F3F3F3">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="MacDisk" FontSize="32" FontWeight="Bold" Foreground="#333333"/>
+            <TextBlock Text="Professional Mac Drive Access for Windows" FontSize="14" Foreground="#666666"/>
+        </StackPanel>
+
+        <ListView Grid.Row="1" ItemsSource="{Binding Disks}" BorderThickness="0" Background="Transparent">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" CornerRadius="8" Margin="0,5" Padding="15">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                        </Border.Effect>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <Image Source="disk_icon.png" Width="48" Height="48" Margin="0,0,15,0"/>
+                            
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding VolumeName}" FontSize="18" FontWeight="SemiBold"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding FileSystemType}" Foreground="#0078D4" FontWeight="Bold"/>
+                                    <TextBlock Text=" • " Foreground="#999999"/>
+                                    <TextBlock Text="{Binding CapacityText}" Foreground="#666666"/>
+                                </StackPanel>
+                                <ProgressBar Value="{Binding UsedPercentage}" Height="4" Margin="0,8,0,0" Foreground="#0078D4" Background="#E5E5E5"/>
+                            </StackPanel>
+                            
+                            <Button Grid.Column="2" Content="Mount" Padding="20,8" Background="#0078D4" Foreground="White" BorderThickness="0" VerticalAlignment="Center">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="4"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StatusBar Grid.Row="2" Background="Transparent" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="System Status: Ready" Foreground="#666666"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

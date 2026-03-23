@@ -1,0 +1,265 @@
+<Window x:Class="MacDisk.GUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="MacDisk" Height="650" Width="900"
+        Background="Transparent" WindowStyle="None" AllowsTransparency="True"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Storyboard x:Key="IntermittentShimmerStoryboard" RepeatBehavior="Forever">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ShimmerBand" Storyboard.TargetProperty="Opacity">
+                <DiscreteDoubleKeyFrame KeyTime="0:0:0.00" Value="0.00"/>
+                <DiscreteDoubleKeyFrame KeyTime="0:0:1.20" Value="0.00"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:1.55" Value="0.34"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:2.45" Value="0.00"/>
+                <DiscreteDoubleKeyFrame KeyTime="0:0:4.80" Value="0.00"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:5.20" Value="0.26"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:6.00" Value="0.00"/>
+            </DoubleAnimationUsingKeyFrames>
+
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ShimmerBandTranslate" Storyboard.TargetProperty="X">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.0" Value="-780"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:2.4" Value="900"/>
+                <DiscreteDoubleKeyFrame KeyTime="0:0:2.41" Value="-780"/>
+                <LinearDoubleKeyFrame KeyTime="0:0:5.8" Value="900"/>
+                <DiscreteDoubleKeyFrame KeyTime="0:0:6.0" Value="-780"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+
+        <Storyboard x:Key="HudPulseStoryboard" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="AtmosphereGlow" Storyboard.TargetProperty="Opacity"
+                             Duration="0:0:3.6" From="0.44" To="0.76"/>
+            <DoubleAnimation Storyboard.TargetName="TopHudLine" Storyboard.TargetProperty="Opacity"
+                             Duration="0:0:2.2" From="0.35" To="0.70"/>
+        </Storyboard>
+    </Window.Resources>
+
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard Storyboard="{StaticResource IntermittentShimmerStoryboard}"/>
+        </EventTrigger>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard Storyboard="{StaticResource HudPulseStoryboard}"/>
+        </EventTrigger>
+    </Window.Triggers>
+
+    <Border BorderBrush="{StaticResource HullEdgeBrush}" BorderThickness="1" CornerRadius="18" Background="{StaticResource WindowShellBrush}">
+        <Grid>
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#060A13" Offset="0.0"/>
+                    <GradientStop Color="#0A111E" Offset="0.45"/>
+                    <GradientStop Color="#05070E" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <Ellipse x:Name="AtmosphereGlow"
+                     Width="520"
+                     Height="420"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Top"
+                     Margin="-140,-120,0,0"
+                     IsHitTestVisible="False"
+                     Opacity="0.52">
+                <Ellipse.Fill>
+                    <RadialGradientBrush GradientOrigin="0.45,0.4" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                        <GradientStop Color="#4C00E5FF" Offset="0.0"/>
+                        <GradientStop Color="#1200E5FF" Offset="0.62"/>
+                        <GradientStop Color="#0000E5FF" Offset="1.0"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <Rectangle x:Name="TopHudLine" Height="2" VerticalAlignment="Top" Margin="48,38,48,0" IsHitTestVisible="False" Fill="{StaticResource HologramLineBrush}" Opacity="0.35"/>
+
+            <Rectangle x:Name="ShimmerBand" IsHitTestVisible="False" Opacity="0.0" Margin="0,0,0,0">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform x:Name="ShimmerBandTranslate" X="-780"/>
+                </Rectangle.RenderTransform>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#00FFFFFF" Offset="0.00"/>
+                        <GradientStop Color="#22A8F4FF" Offset="0.40"/>
+                        <GradientStop Color="#66FFFFFF" Offset="0.52"/>
+                        <GradientStop Color="#22B8FFD8" Offset="0.63"/>
+                        <GradientStop Color="#00FFFFFF" Offset="1.00"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <Grid x:Name="MainContent" Opacity="0">
+            <Grid.RenderTransform>
+                <ScaleTransform CenterX="450" CenterY="325"/>
+            </Grid.RenderTransform>
+            
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="100"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER BAR -->
+            <Grid x:Name="HeaderPanel" Grid.Row="0" Margin="22,0" Opacity="0">
+                <Grid.RenderTransform>
+                    <TranslateTransform/>
+                </Grid.RenderTransform>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="MacDisk" Style="{StaticResource MainHeaderText}" Foreground="{StaticResource VoltGreenBrush}"/>
+                    <Border Margin="12,3,0,0" Padding="10,3" CornerRadius="8" Background="#1F89F0FF" BorderBrush="#3AB7FFFF" BorderThickness="1">
+                        <TextBlock Text="HOLO-OPS" Foreground="#E5F9FF" FontSize="10" FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
+                <Button Content="✕" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource WindowIconButton}" Click="CloseButton_Click"/>
+            </Grid>
+
+            <!-- MAIN BENTO GRID -->
+            <Grid Grid.Row="1" Margin="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- DRIVE LIST BOX -->
+                <Border x:Name="DriveListPanel" Grid.Column="0" Style="{StaticResource GlassBentoBox}" Margin="0,0,12,0" Opacity="0">
+                    <Border.RenderTransform>
+                        <TransformGroup>
+                            <TranslateTransform/>
+                            <ScaleTransform/>
+                        </TransformGroup>
+                    </Border.RenderTransform>
+                    <Grid Margin="18">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="ACTIVE VOLUMES // NEURAL ARRAY" Style="{StaticResource PanelTitleText}"/>
+                        <ListView x:Name="DriveList" Grid.Row="1" Style="{StaticResource GlassListView}" SelectionChanged="DriveList_SelectionChanged" ItemContainerStyle="{StaticResource GlassListViewItem}">
+                            <ListView.View>
+                                <GridView>
+                                    <GridView.ColumnHeaderContainerStyle>
+                                        <StaticResource ResourceKey="GlassColumnHeader"/>
+                                    </GridView.ColumnHeaderContainerStyle>
+                                    <GridViewColumn Header="NAME" DisplayMemberBinding="{Binding Name}" Width="200"/>
+                                    <GridViewColumn Header="FS" DisplayMemberBinding="{Binding FilesystemType}" Width="60"/>
+                                    <GridViewColumn Header="SIZE" DisplayMemberBinding="{Binding SizeDisplay}" Width="80"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </Grid>
+                </Border>
+
+                <!-- INFO & DECRYPTION BOX -->
+                <Grid x:Name="InfoPanel" Grid.Column="1" Opacity="0">
+                    <Grid.RenderTransform>
+                        <TransformGroup>
+                            <TranslateTransform/>
+                            <ScaleTransform/>
+                        </TransformGroup>
+                    </Grid.RenderTransform>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Border Grid.Row="0" Style="{StaticResource GlassBentoBox}" Margin="0,0,0,12">
+                        <StackPanel Margin="18">
+                            <TextBlock Text="SYSTEM STATUS" Style="{StaticResource PanelTitleText}"/>
+                            <TextBlock x:Name="StatusLabel" Text="SCANNING..." Foreground="White" TextWrapping="Wrap" FontSize="14"/>
+                            <TextBlock x:Name="SelectionHint" Margin="0,8,0,0" Style="{StaticResource SubtleInfoText}" Text="Select a volume from the left panel to continue."/>
+                            
+                            <StackPanel x:Name="DecryptionPanel" Visibility="Collapsed" Margin="0,20,0,0">
+                                <TextBlock Text="FILEVAULT KEY" Foreground="{StaticResource VoltYellowBrush}" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="PasswordInput" Style="{StaticResource GlassInputPassword}" KeyDown="PasswordInput_KeyDown"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,16,0,0">
+                                <TextBlock Text="DRIVE LETTER" Style="{StaticResource PanelTitleText}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="DriveLetterCombo"
+                                          Style="{StaticResource GlassInputCombo}"
+                                          SelectedIndex="0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Style="{StaticResource GlassBentoBox}" Height="320">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="18">
+                                <Button x:Name="MountButton" Content="INITIALIZE MOUNT"
+                                        Style="{StaticResource EliteButton}" FontSize="16"
+                                        IsEnabled="False"
+                                        Click="MountButton_Click"/>
+
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="MountAllButton"
+                                        Grid.Column="0"
+                                        Content="MOUNT ALL"
+                                        Style="{StaticResource GhostActionButton}"
+                                        Click="MountAllButton_Click"/>
+                                    <Button x:Name="DismountAllButton"
+                                        Grid.Column="2"
+                                        Content="DISMOUNT ALL"
+                                        Style="{StaticResource GhostActionButton}"
+                                        Click="DismountAllButton_Click"/>
+                                </Grid>
+
+                                <Border Height="1" Background="#22FFFFFF" Margin="0,14,0,12"/>
+
+                                <TextBlock Text="SECURE TRANSFER" Style="{StaticResource PanelTitleText}"/>
+                                <TextBlock Text="Integrity verified (SHA-256). Writes use temp + move/replace." Style="{StaticResource SubtleInfoText}" Margin="0,0,0,10"/>
+
+                                <ComboBox x:Name="TransferDirectionCombo" Style="{StaticResource GlassInputCombo}" SelectionChanged="TransferDirectionCombo_SelectionChanged"/>
+
+                                <TextBlock Text="SOURCE" Style="{StaticResource PanelTitleText}" Margin="0,12,0,5"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TransferSourcePath" Style="{StaticResource GlassInputText}" TextChanged="TransferPaths_TextChanged"/>
+                                    <Button Grid.Column="1" Content="BROWSE" Margin="10,0,0,0" Style="{StaticResource GhostActionButton}" Click="BrowseSource_Click"/>
+                                </Grid>
+
+                                <TextBlock Text="DESTINATION" Style="{StaticResource PanelTitleText}" Margin="0,12,0,5"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TransferDestinationPath" Style="{StaticResource GlassInputText}" TextChanged="TransferPaths_TextChanged"/>
+                                    <Button Grid.Column="1" Content="BROWSE" Margin="10,0,0,0" Style="{StaticResource GhostActionButton}" Click="BrowseDestination_Click"/>
+                                </Grid>
+
+                                <ProgressBar x:Name="TransferProgress" Margin="0,12,0,0" Height="10" IsIndeterminate="True" Visibility="Collapsed"/>
+                                <TextBlock x:Name="TransferStatus" Margin="0,8,0,0" Style="{StaticResource SubtleInfoText}" Text=""/>
+
+                                <Button x:Name="TransferButton" Content="TRANSFER" Margin="0,14,0,0"
+                                        Style="{StaticResource EliteButton}" IsEnabled="False"
+                                        Click="TransferButton_Click"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- FOOTER -->
+            <Grid x:Name="FooterPanel" Grid.Row="2" Margin="22,0" Opacity="0">
+                <Grid.RenderTransform>
+                    <TranslateTransform/>
+                </Grid.RenderTransform>
+                <TextBlock Text="MacDisk // EXPERIMENTAL BUILD 1.1 // VOLUMETRIC HUD" 
+                           VerticalAlignment="Center" Foreground="#7AB9DD" FontSize="10"/>
+                <Button Content="REFRESH SYSTEM" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Style="{StaticResource GhostActionButton}" Click="RefreshButton_Click"/>
+            </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

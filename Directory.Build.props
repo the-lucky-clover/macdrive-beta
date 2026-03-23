@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'MacDisk.Core'">
+    <BaseIntermediateOutputPath>obj\MacDisk.Core\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>obj\MacDisk.Core\</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'MacDisk.App'">
+    <BaseIntermediateOutputPath>obj\MacDisk.App\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>obj\MacDisk.App\</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+</Project>
