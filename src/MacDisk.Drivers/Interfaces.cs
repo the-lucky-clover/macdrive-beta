@@ -24,12 +24,12 @@ namespace MacDisk.Drivers
     /// </summary>
     public class FileSystemEntry
     {
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
         public bool IsDirectory { get; set; }
         public long Size { get; set; }
         public DateTime ModifiedTime { get; set; }
         public DateTime CreatedTime { get; set; }
-        public string Permissions { get; set; }
+        public string Permissions { get; set; } = string.Empty;
     }
 
     /// <summary>

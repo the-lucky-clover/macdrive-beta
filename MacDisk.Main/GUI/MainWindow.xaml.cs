@@ -181,13 +181,18 @@ namespace MacDisk.GUI
                 return Task.FromResult<string?>(string.Empty);
             }
 
-            var dialog = new PasswordPromptDialog { Owner = this };
-            bool? accepted = dialog.ShowDialog();
-            if (accepted == true && !string.IsNullOrWhiteSpace(dialog.Password))
+            DriveList.SelectedItem = partition;
+            DecryptionPanel.Visibility = Visibility.Visible;
+            PasswordInput.Focus();
+
+            string password = PasswordInput.Password;
+            if (!string.IsNullOrWhiteSpace(password))
             {
-                return Task.FromResult<string?>(dialog.Password);
+                return Task.FromResult<string?>(password);
             }
 
+            SelectionHint.Text = $"Password required for {partition.Name}. Enter FileVault key, then retry the batch mount.";
+            StatusLabel.Text = "PASSWORD REQUIRED FOR ENCRYPTED VOLUME.";
             return Task.FromResult<string?>(null);
         }
 

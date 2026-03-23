@@ -1,94 +1,61 @@
 # MacDisk - Windows Native App for Mac Disk Support
 
-MacDisk is an open-source Windows application that enables full read and write support for Mac HFS+ and APFS disks, including crash protection and support for SoftRAID and Apple RAID 0/1 volumes.
+MacDisk is a Windows-native Mac volume utility focused on mounting HFS+ and APFS disks with a modern WPF shell, deterministic service-layer tests, and a Macbeth-inspired skull crest as the current product mark.
 
 ## Features
 
-- Full read and write support for HFS+ and APFS file systems
-- Crash protection with journaling and error recovery
-- Support for SoftRAID and Apple RAID 0/1 volumes
-- Native Windows GUI application
-- Drives appear as normal drive letters in Windows File Explorer
+- Native WPF desktop application for Windows
+- APFS and HFS+ driver layer under `src/MacDisk.Drivers`
+- Secure transfer workflow with integrity verification and safer replace semantics
+- Batch mount and dismount operations in the active `MacDisk.Main` UI
+- Unit-tested core services for mount security and transfer logic
 
 ## Prerequisites
 
 - Windows 10 or later
-- PowerShell 5.1 or later
+- .NET 8 SDK for local builds
 - Administrative privileges for mounting disks
+- WinFsp and any required mount helpers for real device access
 
 ## Installation
 
-### Option 1: MSI Installer (Recommended for Beginners)
+### Current Developer Build
 
-1. Download the `MacDisk.msi` installer from the releases page.
-2. Double-click the MSI file and follow the installation wizard.
-3. Launch MacDisk from the Start menu.
-
-### Option 2: Manual Installation
-
-1. Clone or download the repository.
-2. Ensure PowerShell execution policy allows scripts: `Set-ExecutionPolicy RemoteSigned`
-3. Run `MacDisk.ps1` with administrative privileges.
+1. Clone the repository.
+2. Open `MacDisc.sln` in Visual Studio or VS Code.
+3. Build with `dotnet build MacDisc.sln`.
+4. Run the WPF app from `MacDisk.Main`.
 
 ## Usage
 
 1. Launch MacDisk.
-2. Select a disk from the list.
-3. Click "Mount" to mount the disk as a drive letter.
-4. Access the mounted drive in Windows File Explorer.
-5. Click "Exit" to close the application.
+2. Select a detected volume from the active volumes panel.
+3. Choose a drive letter override if needed.
+4. Enter a FileVault key when prompted for encrypted volumes.
+5. Mount the volume or use the batch mount and dismount controls.
+6. Use the secure transfer panel for verified copy operations.
 
-## Compilation Instructions for Beginners
+## Build Notes
 
-### Prerequisites for Compilation
+- Main desktop app: `MacDisk.Main/MacDisk.csproj`
+- Test project: `MacDisk.Tests/MacDisk.Tests.csproj`
+- Driver library: `src/MacDisk.Drivers/MacDisk.Drivers.csproj`
+- Native core experiments: `native/CMakeLists.txt`
 
-- Windows 10 or later
-- Visual Studio 2019 or later (Community Edition is free)
-- .NET Framework 4.8 or later
-- WiX Toolset (for MSI creation)
+Use the solution build if you want the active app and driver project together:
 
-### Step-by-Step Compilation
+`dotnet build MacDisc.sln`
 
-1. **Install Visual Studio**:
-   - Download from https://visualstudio.microsoft.com/
-   - Select "Desktop development with C++" workload
-   - Select ".NET desktop development" workload
+Run the test suite with:
 
-2. **Install WiX Toolset**:
-   - Download from https://wixtoolset.org/
-   - Install the latest stable version
-
-3. **Clone the Repository**:
-   - Open Command Prompt or PowerShell
-   - Run: `git clone https://github.com/yourusername/MacDisk.git`
-   - Or download the ZIP and extract
-
-4. **Open the Project**:
-   - Navigate to the project folder
-   - Open `MacDisk.sln` in Visual Studio
-
-5. **Build the Solution**:
-   - In Visual Studio, select "Release" configuration
-   - Go to Build > Build Solution
-   - Wait for compilation to complete
-
-6. **Create MSI Installer**:
-   - Open Command Prompt as Administrator
-   - Navigate to the project folder
-   - Run: `candle MacDisk.wxs`
-   - Run: `light MacDisk.wixobj`
-   - The MSI file will be created in the same folder
-
-7. **Test the Application**:
-   - Run the MSI installer
-   - Launch the installed application
+`dotnet test MacDisk.Tests/MacDisk.Tests.csproj`
 
 ## Architecture
 
-- **GUI**: PowerShell with Windows Forms
-- **File System Drivers**: Based on open-source libraries (libhfs, apfs-fuse adapted)
-- **Mounting**: Uses WinFsp for user-mode file system mounting
-- **RAID Support**: Handles multiple disk volumes for RAID configurations
+- GUI: WPF application in `MacDisk.Main`
+- Core services: mount orchestration, retry policy, secure transfer, and logging in `MacDisk.Main/Core`
+- Driver layer: managed APFS and HFS+ abstractions in `src/MacDisk.Drivers`
+- Native experiments: C++ disk and mount components in `native`
 
 ## Contributing
 

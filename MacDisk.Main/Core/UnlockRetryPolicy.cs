@@ -17,42 +17,43 @@ namespace MacDisk.Core
 
             if (nativeCode == 0)
             {
-                return UnlockRetryResult.Success(password, nativeCode, false, "Native mount succeeded.");
+                return UnlockRetryResult.CreateSuccess(password, nativeCode, false, "Native mount succeeded.");
             }
 
             if (request.IsNativeUnavailableCode(nativeCode))
             {
                 bool fallbackOk = await request.ManagedFallbackAsync(password);
                 return fallbackOk
-                    ? UnlockRetryResult.Success(password, nativeCode, true, "Managed fallback succeeded.")
-                    : UnlockRetryResult.Failure(password, nativeCode, true, "Managed fallback failed.");
+                    ? UnlockRetryResult.CreateSuccess(password, nativeCode, true, "Managed fallback succeeded.")
+                    : UnlockRetryResult.CreateFailure(password, nativeCode, true, "Managed fallback failed.");
             }
 
+            Func<Task<string?>>? requestPasswordAsync = request.RequestPasswordAsync;
             bool canPromptRetry = request.RequiresPassword(nativeCode)
                 && string.IsNullOrWhiteSpace(password)
-                && request.RequestPasswordAsync != null;
+                && requestPasswordAsync != null;
 
             if (canPromptRetry)
             {
-                string? promptedPassword = await request.RequestPasswordAsync();
+                string? promptedPassword = await requestPasswordAsync!();
                 if (!string.IsNullOrWhiteSpace(promptedPassword))
                 {
                     password = promptedPassword;
                     int retryCode = await request.NativeAttemptAsync(password);
                     if (retryCode == 0)
                     {
-                        return UnlockRetryResult.Success(password, retryCode, false, "Native mount succeeded after password retry.");
+                        return UnlockRetryResult.CreateSuccess(password, retryCode, false, "Native mount succeeded after password retry.");
                     }
 
                     if (request.AllowManagedFallbackAfterRetry)
                     {
                         bool retryFallbackOk = await request.ManagedFallbackAsync(password);
                         return retryFallbackOk
-                            ? UnlockRetryResult.Success(password, retryCode, true, "Managed fallback succeeded after retry.")
-                            : UnlockRetryResult.Failure(password, retryCode, true, "Managed fallback failed after retry.");
+                            ? UnlockRetryResult.CreateSuccess(password, retryCode, true, "Managed fallback succeeded after retry.")
+                            : UnlockRetryResult.CreateFailure(password, retryCode, true, "Managed fallback failed after retry.");
                     }
 
-                    return UnlockRetryResult.Failure(password, retryCode, false, "Native mount failed after password retry.");
+                    return UnlockRetryResult.CreateFailure(password, retryCode, false, "Native mount failed after password retry.");
                 }
             }
 
@@ -60,11 +61,11 @@ namespace MacDisk.Core
             {
                 bool fallbackOk = await request.ManagedFallbackAsync(password);
                 return fallbackOk
-                    ? UnlockRetryResult.Success(password, nativeCode, true, "Managed fallback succeeded after native failure.")
-                    : UnlockRetryResult.Failure(password, nativeCode, true, "Managed fallback failed after native failure.");
+                    ? UnlockRetryResult.CreateSuccess(password, nativeCode, true, "Managed fallback succeeded after native failure.")
+                    : UnlockRetryResult.CreateFailure(password, nativeCode, true, "Managed fallback failed after native failure.");
             }
 
-            return UnlockRetryResult.Failure(password, nativeCode, false, "Native mount failed.");
+            return UnlockRetryResult.CreateFailure(password, nativeCode, false, "Native mount failed.");
         }
     }
 
@@ -88,7 +89,7 @@ namespace MacDisk.Core
         public string FinalPassword { get; private set; } = string.Empty;
         public string Message { get; private set; } = string.Empty;
 
-        public static UnlockRetryResult Success(string password, int nativeCode, bool usedFallback, string message)
+        public static UnlockRetryResult CreateSuccess(string password, int nativeCode, bool usedFallback, string message)
         {
             return new UnlockRetryResult
             {
@@ -100,7 +101,7 @@ namespace MacDisk.Core
             };
         }
 
-        public static UnlockRetryResult Failure(string password, int nativeCode, bool usedFallback, string message)
+        public static UnlockRetryResult CreateFailure(string password, int nativeCode, bool usedFallback, string message)
         {
             return new UnlockRetryResult
             {

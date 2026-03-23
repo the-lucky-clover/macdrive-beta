@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
 
 namespace MacDisk.Drivers
 {
@@ -14,7 +12,7 @@ namespace MacDisk.Drivers
     {
         private const uint APFS_SIGNATURE = 0x41504653; // 'APFS'
 
-        private Stream _diskStream;
+        private Stream? _diskStream;
         private ApfsSuperblock _superblock;
         private bool _isValid;
 
@@ -45,11 +43,8 @@ namespace MacDisk.Drivers
 
         public void Unmount()
         {
-            if (_diskStream != null)
-            {
-                _diskStream.Close();
-                _diskStream = null;
-            }
+            _diskStream?.Dispose();
+            _diskStream = null;
             _isValid = false;
         }
 
@@ -69,7 +64,7 @@ namespace MacDisk.Drivers
 
         public byte[] ReadFile(string path, long offset, int length)
         {
-            if (!_isValid) return null;
+            if (!_isValid) return Array.Empty<byte>();
 
             // Simplified file reading - would parse extents and read data
             return new byte[length];
@@ -87,10 +82,15 @@ namespace MacDisk.Drivers
         {
             try
             {
+                if (_diskStream == null)
+                {
+                    return false;
+                }
+
                 // APFS superblock is at offset 0
                 _diskStream.Seek(0, SeekOrigin.Begin);
                 byte[] superblockBytes = new byte[Marshal.SizeOf<ApfsSuperblock>()];
-                _diskStream.Read(superblockBytes, 0, superblockBytes.Length);
+                _diskStream.ReadExactly(superblockBytes);
 
                 _superblock = ByteArrayToStructure<ApfsSuperblock>(superblockBytes);
 

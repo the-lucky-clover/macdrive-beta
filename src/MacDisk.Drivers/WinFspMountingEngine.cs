@@ -13,11 +13,11 @@ namespace MacDisk.Drivers
     /// </summary>
     public class WinFspMountingEngine : IDisposable
     {
-        private IFileSystemDriver _driver;
-        private string _mountPoint;
+        private IFileSystemDriver? _driver;
+        private string _mountPoint = string.Empty;
         private bool _isMounted;
         private bool _disposed;
-        private CancellationTokenSource _cancellationSource;
+        private CancellationTokenSource? _cancellationSource;
 
         // WinFsp DLL imports
         private const string WINFSP_DLL = "winfsp-x64.dll";
@@ -27,7 +27,7 @@ namespace MacDisk.Drivers
 
         public bool IsMounted => _isMounted;
         public string MountPoint => _mountPoint;
-        public event EventHandler<string> StatusChanged;
+        public event EventHandler<string>? StatusChanged;
 
         /// <summary>
         /// Check if WinFsp is installed on the system
@@ -99,12 +99,14 @@ namespace MacDisk.Drivers
         /// <summary>
         /// Mount a Mac volume to a Windows drive letter
         /// </summary>
-        public MountResult MountVolume(IFileSystemDriver driver, string preferredMountPoint = null)
+        public MountResult MountVolume(IFileSystemDriver driver, string? preferredMountPoint = null)
         {
             if (_isMounted)
             {
                 return new MountResult { Success = false, ErrorMessage = "A volume is already mounted" };
             }
+
+            ArgumentNullException.ThrowIfNull(driver);
 
             if (!IsWinFspInstalled())
             {
@@ -117,6 +119,7 @@ namespace MacDisk.Drivers
             }
 
             _driver = driver;
+            _cancellationSource?.Dispose();
             _cancellationSource = new CancellationTokenSource();
 
             try
@@ -213,9 +216,9 @@ namespace MacDisk.Drivers
     public class MountResult
     {
         public bool Success { get; set; }
-        public string MountPoint { get; set; }
-        public string FileSystemType { get; set; }
-        public string ErrorMessage { get; set; }
+        public string MountPoint { get; set; } = string.Empty;
+        public string FileSystemType { get; set; } = string.Empty;
+        public string ErrorMessage { get; set; } = string.Empty;
         public bool RequiresWinFsp { get; set; }
     }
 }

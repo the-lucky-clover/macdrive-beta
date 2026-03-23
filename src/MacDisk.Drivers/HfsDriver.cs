@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
 
 namespace MacDisk.Drivers
 {
@@ -15,7 +13,7 @@ namespace MacDisk.Drivers
         private const uint HFS_SIGNATURE = 0x482B; // 'H+'
         private const uint HFSX_SIGNATURE = 0x4858; // 'HX'
 
-        private Stream _diskStream;
+        private Stream? _diskStream;
         private HfsVolumeHeader _volumeHeader;
         private bool _isValid;
 
@@ -47,11 +45,8 @@ namespace MacDisk.Drivers
 
         public void Unmount()
         {
-            if (_diskStream != null)
-            {
-                _diskStream.Close();
-                _diskStream = null;
-            }
+            _diskStream?.Dispose();
+            _diskStream = null;
             _isValid = false;
         }
 
@@ -71,7 +66,7 @@ namespace MacDisk.Drivers
 
         public byte[] ReadFile(string path, long offset, int length)
         {
-            if (!_isValid) return null;
+            if (!_isValid) return Array.Empty<byte>();
 
             // Simplified file reading - would parse extents and read data
             return new byte[length];
@@ -89,10 +84,15 @@ namespace MacDisk.Drivers
         {
             try
             {
+                if (_diskStream == null)
+                {
+                    return false;
+                }
+
                 // HFS+ volume header is at offset 1024
                 _diskStream.Seek(1024, SeekOrigin.Begin);
                 byte[] headerBytes = new byte[Marshal.SizeOf<HfsVolumeHeader>()];
-                _diskStream.Read(headerBytes, 0, headerBytes.Length);
+                _diskStream.ReadExactly(headerBytes);
 
                 _volumeHeader = ByteArrayToStructure<HfsVolumeHeader>(headerBytes);
 

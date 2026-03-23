@@ -107,7 +107,23 @@
                     <TranslateTransform/>
                 </Grid.RenderTransform>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="MacDisk" Style="{StaticResource MainHeaderText}" Foreground="{StaticResource VoltGreenBrush}"/>
+                    <Border Width="44" Height="44" Margin="0,0,14,0" CornerRadius="12" Background="#16000000" BorderBrush="#33E9FF84" BorderThickness="1">
+                        <Viewbox Stretch="Uniform" Margin="6">
+                            <Grid Width="32" Height="32">
+                                <Path Fill="#17E9FF84" Stroke="#66E9FF84" StrokeThickness="0.9" Data="M16,1 L20,6 L25,4 L24,10 L30,12 L26,17 L28,24 L22,23 L19,30 L13,30 L10,23 L4,24 L6,17 L2,12 L8,10 L7,4 L12,6 Z"/>
+                                <Path Fill="#FFEEF7E8" Stroke="#FFB8FFD8" StrokeThickness="1.1" Data="M16,7 C20.4,7 24,10.7 24,15.2 C24,18.5 22.4,21 20.3,22.6 L20.3,25.2 C20.3,26.3 19.4,27.2 18.3,27.2 L13.7,27.2 C12.6,27.2 11.7,26.3 11.7,25.2 L11.7,22.6 C9.6,21 8,18.5 8,15.2 C8,10.7 11.6,7 16,7 Z"/>
+                                <Ellipse Width="3.2" Height="4.2" Fill="#08111A" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10.3,12.3,0,0"/>
+                                <Ellipse Width="3.2" Height="4.2" Fill="#08111A" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="18.5,12.3,0,0"/>
+                                <Path Fill="#08111A" Data="M16,16.8 L18.2,20.6 L13.8,20.6 Z"/>
+                                <Path Stroke="#08111A" StrokeThickness="1.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M12.2,23.1 C13.7,24.6 18.3,24.6 19.8,23.1"/>
+                                <Path Stroke="#33FFFFFF" StrokeThickness="0.9" StrokeStartLineCap="Round" Data="M11.2,8.6 C12.8,7.4 14.2,6.9 16,6.9"/>
+                            </Grid>
+                        </Viewbox>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="MacDisk" Style="{StaticResource MainHeaderText}" Foreground="{StaticResource VoltGreenBrush}"/>
+                        <TextBlock Text="THE THANE'S CREST // MACBETH SKULL MARK" Foreground="#97CDE4" FontSize="10" Margin="1,-3,0,0"/>
+                    </StackPanel>
                     <Border Margin="12,3,0,0" Padding="10,3" CornerRadius="8" Background="#1F89F0FF" BorderBrush="#3AB7FFFF" BorderThickness="1">
                         <TextBlock Text="HOLO-OPS" Foreground="#E5F9FF" FontSize="10" FontWeight="Bold"/>
                     </Border>

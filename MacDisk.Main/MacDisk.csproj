@@ -12,6 +12,7 @@
     <Company>MacDisk</Company>
     <RootNamespace>MacDisk</RootNamespace>
     <Platforms>AnyCPU;x64</Platforms>
+    <ApplicationIcon>Resources\MacDisk.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Resources\" />
+    <Content Include="Resources\MacDisk.ico" />
   </ItemGroup>
 
 </Project>
